@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE / Editor
+.idea
+.vscode
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs (not needed in images)
+README.md
+docs/
+
+# Environment files (secrets; use build args or runtime env instead)
+.env
+.env.local
+.env.*.local
+
+# Backend (rebuilt in image)
+backend/target
+
+# Frontend (rebuilt in image)
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# Logs and temp
+*.log
+.cache
+
+# Docker (compose not needed in image build context)
+docker-compose*.yml
+.dockerignore

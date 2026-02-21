@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: habit-tracker
+  datasource:
+    url: jdbc:postgresql://localhost:5432/habitracker
+    username: habitracker
+    password: habitracker
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080

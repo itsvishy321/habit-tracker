@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: habitracker-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: habitracker
+      POSTGRES_USER: habitracker
+      POSTGRES_PASSWORD: habitracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U habitracker -d habitracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: habitracker-backend
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitracker
+      SPRING_DATASOURCE_USERNAME: habitracker
+      SPRING_DATASOURCE_PASSWORD: habitracker
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Browser reaches backend on host
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    container_name: habitracker-frontend
+    restart: unless-stopped
+    env_file:
+      - frontend/.env.local
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
