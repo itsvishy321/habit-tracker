@@ -2,6 +2,16 @@
 
 Full-stack habit tracker: Spring Boot backend, Next.js frontend, PostgreSQL. Single user, no authentication. Week view is Monday–Sunday (ISO week); add habits, click a habit name to rename or delete; analytics with bar, line, and doughnut charts (Chart.js); optional quote of the day on the home page.
 
+## Screenshots
+
+**Week view (Monday–Sunday)**
+
+![Week view](assets/week-view.png)
+
+**Analytics**
+
+![Analytics](assets/analytics.png)
+
 ## Prerequisites
 
 - Java 17+, Maven (for local backend run)
